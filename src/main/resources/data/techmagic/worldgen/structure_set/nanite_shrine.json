@@ -1,0 +1,12 @@
+{
+  "placement": {
+    "type": "techmagic:configured_spread",
+    "salt": 1847261937
+  },
+  "structures": [
+    {
+      "structure": "techmagic:nanite_shrine",
+      "weight": 1
+    }
+  ]
+}

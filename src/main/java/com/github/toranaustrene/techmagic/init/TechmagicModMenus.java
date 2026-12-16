@@ -1,0 +1,16 @@
+package com.github.toranaustrene.techmagic.init;
+
+import net.minecraft.core.registries.Registries;
+import net.minecraft.world.inventory.MenuType;
+import net.neoforged.neoforge.common.extensions.IMenuTypeExtension;
+import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredRegister;
+
+import com.github.toranaustrene.techmagic.TechMagic;
+import com.github.toranaustrene.techmagic.world.inventory.NaniteGeneratorGuiMenu;
+
+public class TechmagicModMenus {
+	public static final DeferredRegister<MenuType<?>> REGISTRY = DeferredRegister.create(Registries.MENU, TechMagic.MODID);
+	public static final DeferredHolder<MenuType<?>, MenuType<NaniteGeneratorGuiMenu>> NANITE_GENERATOR_GUI = REGISTRY.register("nanite_generator_gui",
+			() -> IMenuTypeExtension.create(NaniteGeneratorGuiMenu::new));
+}

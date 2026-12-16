@@ -1,6 +1,6 @@
 {
   "parent": "item/generated",
   "textures": {
-    "layer0": "techmagic:items/naniteinjector"
+    "layer0": "techmagic:item/naniteinjector"
   }
 }

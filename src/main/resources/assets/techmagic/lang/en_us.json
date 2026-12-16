@@ -1,6 +1,18 @@
 {
   "item.techmagic.nanite_injector": "Nanite Injector",
+  "item.techmagic.nanite_injector.nanites": "Nanites: %s / %s",
+  "item.techmagic.medical_scanner": "Medical Scanner",
   "block.techmagic.creative_power": "Creative Power",
   "block.techmagic.nanite_generator": "Nanite Generator",
-  "itemGroup.tabtech_magic": "Tech Magic"
+  "itemGroup.tabtech_magic": "Tech Magic",
+  "gui.techmagic.nanite_generator.on": "On",
+  "gui.techmagic.nanite_generator.off": "Off",
+  "gui.techmagic.nanite_generator.energy": "%s / %s FE",
+
+  "techmagic.configuration.title": "TechMagic Configs",
+  "techmagic.configuration.section.techmagic.common.toml": "TechMagic Configs",
+  "techmagic.configuration.section.techmagic.common.toml.title": "TechMagic Configs",
+  "techmagic.configuration.shrine": "Nanite Shrine",
+  "techmagic.configuration.spawnMode": "Spawn Mode",
+  "techmagic.configuration.spawnRate": "Spawn Rate"
 }

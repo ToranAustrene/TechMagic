@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "techmagic:night_vision_eye",
+    "techmagic:hydraulic_arm",
+    "techmagic:excavator_arm",
+    "techmagic:tempered_arm",
+    "techmagic:servo_leg",
+    "techmagic:spring_leg",
+    "techmagic:synthetic_heart",
+    "techmagic:bioreactor_stomach"
+  ]
+}

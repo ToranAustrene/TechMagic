@@ -10,6 +10,7 @@ import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
 
 import com.github.toranaustrene.techmagic.client.gui.CombustionGeneratorScreen;
 import com.github.toranaustrene.techmagic.client.gui.ElectricFurnaceScreen;
+import com.github.toranaustrene.techmagic.client.gui.MedicalScannerScreen;
 import com.github.toranaustrene.techmagic.client.gui.NaniteGeneratorGuiScreen;
 import com.github.toranaustrene.techmagic.init.TechmagicModMenus;
 
@@ -27,5 +28,6 @@ public class TechMagicClient {
         event.register(TechmagicModMenus.NANITE_GENERATOR_GUI.get(), NaniteGeneratorGuiScreen::new);
         event.register(TechmagicModMenus.COMBUSTION_GENERATOR.get(), CombustionGeneratorScreen::new);
         event.register(TechmagicModMenus.ELECTRIC_FURNACE.get(), ElectricFurnaceScreen::new);
+        event.register(TechmagicModMenus.MEDICAL_SCANNER.get(), MedicalScannerScreen::new);
     }
 }

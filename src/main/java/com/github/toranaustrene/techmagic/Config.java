@@ -32,7 +32,50 @@ public class Config {
 
     static {
         BUILDER.pop();
+        BUILDER.comment("Cybernetic implants. Strength changes apply to online players straight away, and to everyone else",
+                "the next time they log in.").push("implants");
     }
 
-    static final ModConfigSpec SPEC = BUILDER.build();
+    public static final ModConfigSpec.DoubleValue IMPLANT_LOOT_CHANCE = BUILDER
+            .comment("Chance (0-1) that a dungeon, mineshaft, temple, stronghold or similar chest contains one random implant.",
+                    "0 stops implants generating in chests. Only affects chests opened for the first time after the change.")
+            .defineInRange("lootChance", 0.08, 0.0, 1.0);
+
+    public static final ModConfigSpec.DoubleValue HYDRAULIC_ARM_DAMAGE = BUILDER
+            .comment("Attack damage each Hydraulic Arm adds (1 = half a heart).")
+            .defineInRange("hydraulicArmDamage", 2.0, 0.0, 100.0);
+
+    public static final ModConfigSpec.DoubleValue EXCAVATOR_ARM_SPEED = BUILDER
+            .comment("Mining speed each Excavator Arm adds, as a fraction (0.25 = +25%).")
+            .defineInRange("excavatorArmSpeed", 0.25, 0.0, 10.0);
+
+    public static final ModConfigSpec.IntValue TEMPERED_ARM_TIERS = BUILDER
+            .comment("Tool tiers each Tempered Arm adds when checking whether a block drops (wood/gold > stone > iron > diamond > netherite).")
+            .defineInRange("temperedArmTiers", 1, 0, 4);
+
+    public static final ModConfigSpec.DoubleValue SERVO_LEG_SPEED = BUILDER
+            .comment("Movement speed each Servo Leg adds, as a fraction (0.1 = +10%).")
+            .defineInRange("servoLegSpeed", 0.10, 0.0, 5.0);
+
+    public static final ModConfigSpec.DoubleValue SPRING_LEG_JUMP = BUILDER
+            .comment("Jump strength each Spring Leg adds (normal jump strength is 0.42; Jump Boost I is about +0.1).")
+            .defineInRange("springLegJump", 0.10, 0.0, 2.0);
+
+    public static final ModConfigSpec.DoubleValue SPRING_LEG_SAFE_FALL = BUILDER
+            .comment("Blocks of extra safe fall distance each Spring Leg adds, so its higher jumps don't cause fall damage.")
+            .defineInRange("springLegSafeFall", 1.0, 0.0, 64.0);
+
+    public static final ModConfigSpec.DoubleValue SYNTHETIC_HEART_HEALTH = BUILDER
+            .comment("Max health a Synthetic Heart adds (2 = one heart).")
+            .defineInRange("syntheticHeartHealth", 10.0, 0.0, 1000.0);
+
+    public static final ModConfigSpec.DoubleValue BIOREACTOR_STOMACH_BONUS = BUILDER
+            .comment("Extra nutrition and saturation from food with a Bio-Reactor Stomach, as a fraction (0.5 = +50%).")
+            .defineInRange("bioreactorStomachBonus", 0.5, 0.0, 10.0);
+
+    static {
+        BUILDER.pop();
+    }
+
+    public static final ModConfigSpec SPEC = BUILDER.build();
 }

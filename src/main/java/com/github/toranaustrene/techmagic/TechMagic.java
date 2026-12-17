@@ -17,10 +17,13 @@ import net.neoforged.neoforge.network.registration.PayloadRegistrar;
 
 import com.github.toranaustrene.techmagic.block.entity.CreativePowerBlockEntity;
 import com.github.toranaustrene.techmagic.block.entity.NaniteGeneratorBlockEntity;
+import com.github.toranaustrene.techmagic.implant.ImplantEvents;
+import com.github.toranaustrene.techmagic.init.TechmagicModAttachments;
 import com.github.toranaustrene.techmagic.init.TechmagicModBlockEntities;
 import com.github.toranaustrene.techmagic.init.TechmagicModBlocks;
 import com.github.toranaustrene.techmagic.init.TechmagicModDataComponents;
 import com.github.toranaustrene.techmagic.init.TechmagicModItems;
+import com.github.toranaustrene.techmagic.init.TechmagicModLootModifiers;
 import com.github.toranaustrene.techmagic.init.TechmagicModMenus;
 import com.github.toranaustrene.techmagic.init.TechmagicModStructurePlacements;
 import com.github.toranaustrene.techmagic.init.TechmagicModTabs;
@@ -43,10 +46,13 @@ public class TechMagic {
         TechmagicModMenus.REGISTRY.register(modEventBus);
         TechmagicModTabs.REGISTRY.register(modEventBus);
         TechmagicModVariables.ATTACHMENT_TYPES.register(modEventBus);
+        TechmagicModAttachments.REGISTRY.register(modEventBus);
+        TechmagicModLootModifiers.REGISTRY.register(modEventBus);
         TechmagicModStructurePlacements.REGISTRY.register(modEventBus);
 
         modEventBus.addListener(this::registerPayloads);
         modEventBus.addListener(this::registerCapabilities);
+        modEventBus.addListener(ImplantEvents::onConfigReload);
 
         // Register our mod's ModConfigSpec so that FML can create and load the config file for us
         modContainer.registerConfig(ModConfig.Type.COMMON, Config.SPEC);

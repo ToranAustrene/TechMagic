@@ -24,5 +24,13 @@ public class TechmagicModTabs {
 						output.accept(TechmagicModItems.CREATIVE_POWER.get());
 						output.accept(TechmagicModItems.COMBUSTION_GENERATOR.get());
 						output.accept(TechmagicModItems.ELECTRIC_FURNACE.get());
+							output.accept(TechmagicModItems.NIGHT_VISION_EYE.get());
+							output.accept(TechmagicModItems.HYDRAULIC_ARM.get());
+							output.accept(TechmagicModItems.EXCAVATOR_ARM.get());
+							output.accept(TechmagicModItems.TEMPERED_ARM.get());
+							output.accept(TechmagicModItems.SERVO_LEG.get());
+							output.accept(TechmagicModItems.SPRING_LEG.get());
+							output.accept(TechmagicModItems.SYNTHETIC_HEART.get());
+							output.accept(TechmagicModItems.BIOREACTOR_STOMACH.get());
 					}).build());
 }

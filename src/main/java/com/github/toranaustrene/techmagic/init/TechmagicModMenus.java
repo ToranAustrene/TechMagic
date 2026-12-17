@@ -9,6 +9,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 import com.github.toranaustrene.techmagic.TechMagic;
 import com.github.toranaustrene.techmagic.world.inventory.CombustionGeneratorMenu;
 import com.github.toranaustrene.techmagic.world.inventory.ElectricFurnaceMenu;
+import com.github.toranaustrene.techmagic.world.inventory.MedicalScannerMenu;
 import com.github.toranaustrene.techmagic.world.inventory.NaniteGeneratorGuiMenu;
 
 public class TechmagicModMenus {
@@ -19,4 +20,6 @@ public class TechmagicModMenus {
 			() -> IMenuTypeExtension.create(CombustionGeneratorMenu::new));
 	public static final DeferredHolder<MenuType<?>, MenuType<ElectricFurnaceMenu>> ELECTRIC_FURNACE = REGISTRY.register("electric_furnace",
 			() -> IMenuTypeExtension.create(ElectricFurnaceMenu::new));
+	public static final DeferredHolder<MenuType<?>, MenuType<MedicalScannerMenu>> MEDICAL_SCANNER = REGISTRY.register("medical_scanner",
+			() -> IMenuTypeExtension.create(MedicalScannerMenu::new));
 }

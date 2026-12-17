@@ -73,6 +73,11 @@ public class Config {
             .comment("Extra nutrition and saturation from food with a Bio-Reactor Stomach, as a fraction (0.5 = +50%).")
             .defineInRange("bioreactorStomachBonus", 0.5, 0.0, 10.0);
 
+    public static final ModConfigSpec.IntValue SURGERY_ENERGY_PER_IMPLANT = BUILDER
+            .comment("FE a Surgery Bed uses for each implant it installs, swaps or removes in one operation.",
+                    "The bed stores up to 200000 FE, enough for a full 8-implant operation at the maximum.")
+            .defineInRange("surgeryEnergyPerImplant", 20000, 0, 25000);
+
     static {
         BUILDER.pop();
     }

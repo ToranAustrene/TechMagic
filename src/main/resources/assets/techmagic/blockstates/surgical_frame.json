@@ -1,0 +1,6 @@
+{
+  "variants": {
+    "formed=false": { "model": "techmagic:block/surgical_frame" },
+    "formed=true": { "model": "techmagic:block/surgical_frame_formed" }
+  }
+}

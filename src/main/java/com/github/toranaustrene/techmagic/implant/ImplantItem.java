@@ -9,7 +9,7 @@ import net.minecraft.world.item.TooltipFlag;
 
 import java.util.List;
 
-/** A cybernetic implant. Installed into a matching body slot with the Medical Scanner. */
+/** A cybernetic implant. Installed into a matching body slot in a Surgery Bed. */
 public class ImplantItem extends Item {
 	private final ImplantType type;
 

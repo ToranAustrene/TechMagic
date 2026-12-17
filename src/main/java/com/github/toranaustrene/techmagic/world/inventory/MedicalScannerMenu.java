@@ -9,12 +9,11 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 
-import com.github.toranaustrene.techmagic.implant.ImplantItem;
 import com.github.toranaustrene.techmagic.implant.ImplantSlot;
 import com.github.toranaustrene.techmagic.init.TechmagicModMenus;
 
 /**
- * The Medical Scanner's implant screen: one slot per body part, laid out like a body facing you (so the player's
+ * The Medical Scanner's implant screen (view only): one slot per body part, laid out like a body facing you (so the player's
  * right side is on the left of the screen), above the player's inventory.
  */
 public class MedicalScannerMenu extends AbstractContainerMenu {
@@ -44,14 +43,15 @@ public class MedicalScannerMenu extends AbstractContainerMenu {
 		for (ImplantSlot part : ImplantSlot.VALUES) {
 			int[] pos = SLOT_POSITIONS[part.ordinal()];
 			addSlot(new Slot(implants, part.ordinal(), pos[0], pos[1]) {
+				// View only: implants are installed and removed in a Surgery Bed.
 				@Override
 				public boolean mayPlace(ItemStack stack) {
-					return ImplantItem.fits(stack, part);
+					return false;
 				}
 
 				@Override
-				public int getMaxStackSize() {
-					return 1;
+				public boolean mayPickup(Player player) {
+					return false;
 				}
 			});
 		}
@@ -82,12 +82,10 @@ public class MedicalScannerMenu extends AbstractContainerMenu {
 		int playerStart = ImplantSlot.COUNT;
 		int hotbarStart = playerStart + 27;
 		int end = hotbarStart + 9;
-		if (index < playerStart) {
-			// Body -> inventory
-			if (!moveItemStackTo(stack, playerStart, end, true))
-				return ItemStack.EMPTY;
-		} else if (!moveItemStackTo(stack, 0, playerStart, false)) {
-			// Not an implant with a free matching slot: swap between main inventory and hotbar.
+		if (index < playerStart)
+			return ItemStack.EMPTY; // the body slots are view only
+		{
+			// Swap between main inventory and hotbar.
 			if (index < hotbarStart) {
 				if (!moveItemStackTo(stack, hotbarStart, end, false))
 					return ItemStack.EMPTY;

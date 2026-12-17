@@ -43,8 +43,8 @@ import com.github.toranaustrene.techmagic.world.inventory.MedicalScannerMenu;
 
 /**
  * Game tests for cybernetic implants. Each test uses its own fake player (a fresh random profile), so implants and
- * attribute changes from one test can't leak into another. Implants go in through {@link ImplantContainer}, the same
- * path the Medical Scanner uses.
+ * attribute changes from one test can't leak into another. Implants go in through {@link ImplantContainer}, which
+ * applies them the same way surgery does.
  */
 @GameTestHolder(TechMagic.MODID)
 @PrefixGameTestTemplate(false)
@@ -188,26 +188,26 @@ public class ImplantGameTests {
 	}
 
 	@GameTest(template = "nanite_shrine")
-	public static void scannerMenuOnlyAcceptsMatchingParts(GameTestHelper helper) {
+	public static void scannerMenuIsViewOnly(GameTestHelper helper) {
 		Player player = freshPlayer(helper);
-		double base = value(player, Attributes.ATTACK_DAMAGE);
+		install(player, ImplantSlot.LEFT_ARM, TechmagicModItems.HYDRAULIC_ARM.get());
 		MedicalScannerMenu menu = new MedicalScannerMenu(1, player.getInventory(), new ImplantContainer(player));
 		helper.assertTrue(menu.stillValid(player), "Scanner menu should be valid for its owner");
+		helper.assertTrue(menu.getSlot(ImplantSlot.LEFT_ARM.ordinal()).getItem().is(TechmagicModItems.HYDRAULIC_ARM.get()),
+				"The scanner should show installed implants");
 
-		menu.setCarried(new ItemStack(TechmagicModItems.HYDRAULIC_ARM.get()));
-		menu.clicked(ImplantSlot.LEFT_EYE.ordinal(), 0, ClickType.PICKUP, player);
-		helper.assertTrue(ImplantEffects.implants(player).get(ImplantSlot.LEFT_EYE).isEmpty(), "An arm must not fit an eye slot");
-		helper.assertTrue(menu.getCarried().getItem() instanceof ImplantItem, "The refused arm should stay on the cursor");
-
+		// Installed implants can't be taken out...
 		menu.clicked(ImplantSlot.LEFT_ARM.ordinal(), 0, ClickType.PICKUP, player);
+		helper.assertTrue(menu.getCarried().isEmpty(), "Clicking an installed implant must not pick it up");
+		menu.clicked(ImplantSlot.LEFT_ARM.ordinal(), 0, ClickType.QUICK_MOVE, player);
 		helper.assertTrue(ImplantEffects.implants(player).get(ImplantSlot.LEFT_ARM).is(TechmagicModItems.HYDRAULIC_ARM.get()),
-				"The arm should be installed in the arm slot");
-		assertNear(helper, base + ImplantType.strengthDamage(), value(player, Attributes.ATTACK_DAMAGE), "Installing through the menu applies it");
+				"Shift-clicking must not remove an implant");
 
-		// Taking it back out returns it to the cursor and removes the effect.
-		menu.clicked(ImplantSlot.LEFT_ARM.ordinal(), 0, ClickType.PICKUP, player);
-		helper.assertTrue(menu.getCarried().is(TechmagicModItems.HYDRAULIC_ARM.get()), "Removed arm should be on the cursor");
-		assertNear(helper, base, value(player, Attributes.ATTACK_DAMAGE), "Removing through the menu un-applies it");
+		// ...and new ones can't be put in.
+		menu.setCarried(new ItemStack(TechmagicModItems.HYDRAULIC_ARM.get()));
+		menu.clicked(ImplantSlot.RIGHT_ARM.ordinal(), 0, ClickType.PICKUP, player);
+		helper.assertTrue(ImplantEffects.implants(player).get(ImplantSlot.RIGHT_ARM).isEmpty(), "The scanner must not install implants");
+		helper.assertTrue(menu.getCarried().is(TechmagicModItems.HYDRAULIC_ARM.get()), "The refused implant stays on the cursor");
 		helper.succeed();
 	}
 

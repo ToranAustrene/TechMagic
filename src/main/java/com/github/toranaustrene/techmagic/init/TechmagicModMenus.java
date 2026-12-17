@@ -11,6 +11,7 @@ import com.github.toranaustrene.techmagic.world.inventory.CombustionGeneratorMen
 import com.github.toranaustrene.techmagic.world.inventory.ElectricFurnaceMenu;
 import com.github.toranaustrene.techmagic.world.inventory.MedicalScannerMenu;
 import com.github.toranaustrene.techmagic.world.inventory.NaniteGeneratorGuiMenu;
+import com.github.toranaustrene.techmagic.world.inventory.SurgeryMenu;
 
 public class TechmagicModMenus {
 	public static final DeferredRegister<MenuType<?>> REGISTRY = DeferredRegister.create(Registries.MENU, TechMagic.MODID);
@@ -22,4 +23,6 @@ public class TechmagicModMenus {
 			() -> IMenuTypeExtension.create(ElectricFurnaceMenu::new));
 	public static final DeferredHolder<MenuType<?>, MenuType<MedicalScannerMenu>> MEDICAL_SCANNER = REGISTRY.register("medical_scanner",
 			() -> IMenuTypeExtension.create(MedicalScannerMenu::new));
+	public static final DeferredHolder<MenuType<?>, MenuType<SurgeryMenu>> SURGERY_BED = REGISTRY.register("surgery_bed",
+			() -> IMenuTypeExtension.create(SurgeryMenu::new));
 }

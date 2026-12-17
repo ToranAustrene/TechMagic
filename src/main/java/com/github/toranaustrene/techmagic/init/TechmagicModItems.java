@@ -19,6 +19,7 @@ public class TechmagicModItems {
 	public static final DeferredItem<BlockItem> CREATIVE_POWER = REGISTRY.registerSimpleBlockItem(TechmagicModBlocks.CREATIVE_POWER);
 	public static final DeferredItem<BlockItem> COMBUSTION_GENERATOR = REGISTRY.registerSimpleBlockItem(TechmagicModBlocks.COMBUSTION_GENERATOR);
 	public static final DeferredItem<BlockItem> ELECTRIC_FURNACE = REGISTRY.registerSimpleBlockItem(TechmagicModBlocks.ELECTRIC_FURNACE);
+	public static final DeferredItem<BlockItem> SURGICAL_FRAME = REGISTRY.registerSimpleBlockItem(TechmagicModBlocks.SURGICAL_FRAME);
 
 	// Cybernetic implants
 	public static final DeferredItem<Item> NIGHT_VISION_EYE = REGISTRY.register("night_vision_eye", () -> new ImplantItem(ImplantType.NIGHT_VISION_EYE));

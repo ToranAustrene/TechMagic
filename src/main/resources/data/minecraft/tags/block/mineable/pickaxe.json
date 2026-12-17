@@ -3,6 +3,7 @@
   "values": [
     "techmagic:nanite_generator",
     "techmagic:combustion_generator",
-    "techmagic:electric_furnace"
+    "techmagic:electric_furnace",
+    "techmagic:surgical_frame"
   ]
 }

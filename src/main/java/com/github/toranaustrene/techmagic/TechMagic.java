@@ -85,5 +85,7 @@ public class TechMagic {
                 (be, side) -> side == null ? new InvWrapper(be) : new SidedInvWrapper(be, side));
         event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, TechmagicModBlockEntities.ELECTRIC_FURNACE.get(),
                 (be, side) -> be.getEnergyStorage());
+        event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, TechmagicModBlockEntities.SURGICAL_FRAME.get(),
+                (be, side) -> be.energyHandler());
     }
 }

@@ -10,6 +10,7 @@ import com.github.toranaustrene.techmagic.block.entity.CombustionGeneratorBlockE
 import com.github.toranaustrene.techmagic.block.entity.CreativePowerBlockEntity;
 import com.github.toranaustrene.techmagic.block.entity.ElectricFurnaceBlockEntity;
 import com.github.toranaustrene.techmagic.block.entity.NaniteGeneratorBlockEntity;
+import com.github.toranaustrene.techmagic.block.entity.SurgicalFrameBlockEntity;
 
 public class TechmagicModBlockEntities {
 	public static final DeferredRegister<BlockEntityType<?>> REGISTRY = DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, TechMagic.MODID);
@@ -22,4 +23,6 @@ public class TechmagicModBlockEntities {
 			"combustion_generator", () -> BlockEntityType.Builder.of(CombustionGeneratorBlockEntity::new, TechmagicModBlocks.COMBUSTION_GENERATOR.get()).build(null));
 	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ElectricFurnaceBlockEntity>> ELECTRIC_FURNACE = REGISTRY.register(
 			"electric_furnace", () -> BlockEntityType.Builder.of(ElectricFurnaceBlockEntity::new, TechmagicModBlocks.ELECTRIC_FURNACE.get()).build(null));
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SurgicalFrameBlockEntity>> SURGICAL_FRAME = REGISTRY.register(
+			"surgical_frame", () -> BlockEntityType.Builder.of(SurgicalFrameBlockEntity::new, TechmagicModBlocks.SURGICAL_FRAME.get()).build(null));
 }

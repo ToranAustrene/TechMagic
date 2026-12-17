@@ -24,6 +24,7 @@ public class TechmagicModTabs {
 						output.accept(TechmagicModItems.CREATIVE_POWER.get());
 						output.accept(TechmagicModItems.COMBUSTION_GENERATOR.get());
 						output.accept(TechmagicModItems.ELECTRIC_FURNACE.get());
+						output.accept(TechmagicModItems.SURGICAL_FRAME.get());
 							output.accept(TechmagicModItems.NIGHT_VISION_EYE.get());
 							output.accept(TechmagicModItems.HYDRAULIC_ARM.get());
 							output.accept(TechmagicModItems.EXCAVATOR_ARM.get());

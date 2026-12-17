@@ -90,9 +90,3 @@ Requires JDK 21.
 ./gradlew runClient          # starts a dev client with the mod loaded
 ./gradlew runGameTestServer  # runs the automated game tests
 ```
-
-The project started in MCreator (`techmagic.mcreator`, `elements/`), but the code in `src/` is now edited directly.
-
-## License
-
-All Rights Reserved.

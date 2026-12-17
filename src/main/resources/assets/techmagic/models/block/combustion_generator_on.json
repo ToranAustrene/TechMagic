@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/orientable_with_bottom",
+  "textures": {
+    "top": "techmagic:block/combustion_generator_top",
+    "bottom": "techmagic:block/combustion_generator_bottom",
+    "side": "techmagic:block/combustion_generator_side",
+    "front": "techmagic:block/combustion_generator_front_on"
+  }
+}

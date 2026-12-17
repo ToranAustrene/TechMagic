@@ -22,5 +22,7 @@ public class TechmagicModTabs {
 						output.accept(TechmagicModItems.NANITE_INJECTOR.get());
 						output.accept(TechmagicModItems.MEDICAL_SCANNER.get());
 						output.accept(TechmagicModItems.CREATIVE_POWER.get());
+						output.accept(TechmagicModItems.COMBUSTION_GENERATOR.get());
+						output.accept(TechmagicModItems.ELECTRIC_FURNACE.get());
 					}).build());
 }

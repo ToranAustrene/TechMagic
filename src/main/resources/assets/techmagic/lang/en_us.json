@@ -8,6 +8,11 @@
   "gui.techmagic.nanite_generator.on": "On",
   "gui.techmagic.nanite_generator.off": "Off",
   "gui.techmagic.nanite_generator.energy": "%s / %s FE",
+  "block.techmagic.combustion_generator": "Combustion Generator",
+  "block.techmagic.electric_furnace": "Electric Furnace",
+  "block.techmagic.combustion_generator.tooltip": "Burns fuel to make FE for adjacent machines",
+  "block.techmagic.electric_furnace.tooltip": "Smelts items using FE from an adjacent generator",
+  "gui.techmagic.energy": "%s / %s FE",
 
   "techmagic.configuration.title": "TechMagic Configs",
   "techmagic.configuration.section.techmagic.common.toml": "TechMagic Configs",

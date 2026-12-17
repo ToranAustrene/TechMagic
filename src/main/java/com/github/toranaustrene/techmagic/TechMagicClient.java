@@ -8,6 +8,8 @@ import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 import net.neoforged.neoforge.client.gui.ConfigurationScreen;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
 
+import com.github.toranaustrene.techmagic.client.gui.CombustionGeneratorScreen;
+import com.github.toranaustrene.techmagic.client.gui.ElectricFurnaceScreen;
 import com.github.toranaustrene.techmagic.client.gui.NaniteGeneratorGuiScreen;
 import com.github.toranaustrene.techmagic.init.TechmagicModMenus;
 
@@ -23,5 +25,7 @@ public class TechMagicClient {
 
     private static void registerScreens(RegisterMenuScreensEvent event) {
         event.register(TechmagicModMenus.NANITE_GENERATOR_GUI.get(), NaniteGeneratorGuiScreen::new);
+        event.register(TechmagicModMenus.COMBUSTION_GENERATOR.get(), CombustionGeneratorScreen::new);
+        event.register(TechmagicModMenus.ELECTRIC_FURNACE.get(), ElectricFurnaceScreen::new);
     }
 }

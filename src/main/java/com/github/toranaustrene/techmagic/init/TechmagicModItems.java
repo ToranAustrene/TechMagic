@@ -15,4 +15,6 @@ public class TechmagicModItems {
 	public static final DeferredItem<Item> NANITE_INJECTOR = REGISTRY.register("nanite_injector", () -> new NaniteInjectorItem());
 	public static final DeferredItem<Item> MEDICAL_SCANNER = REGISTRY.register("medical_scanner", () -> new MedicalScannerItem());
 	public static final DeferredItem<BlockItem> CREATIVE_POWER = REGISTRY.registerSimpleBlockItem(TechmagicModBlocks.CREATIVE_POWER);
+	public static final DeferredItem<BlockItem> COMBUSTION_GENERATOR = REGISTRY.registerSimpleBlockItem(TechmagicModBlocks.COMBUSTION_GENERATOR);
+	public static final DeferredItem<BlockItem> ELECTRIC_FURNACE = REGISTRY.registerSimpleBlockItem(TechmagicModBlocks.ELECTRIC_FURNACE);
 }

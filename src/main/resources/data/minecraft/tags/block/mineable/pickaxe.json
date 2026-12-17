@@ -1,6 +1,8 @@
 {
   "replace": false,
   "values": [
-    "techmagic:nanite_generator"
+    "techmagic:nanite_generator",
+    "techmagic:combustion_generator",
+    "techmagic:electric_furnace"
   ]
 }

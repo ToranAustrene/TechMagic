@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/orientable_with_bottom",
+  "textures": {
+    "top": "techmagic:block/electric_furnace_top",
+    "bottom": "techmagic:block/electric_furnace_bottom",
+    "side": "techmagic:block/electric_furnace_side",
+    "front": "techmagic:block/electric_furnace_front"
+  }
+}

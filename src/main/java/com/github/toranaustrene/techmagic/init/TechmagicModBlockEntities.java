@@ -6,7 +6,9 @@ import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 import com.github.toranaustrene.techmagic.TechMagic;
+import com.github.toranaustrene.techmagic.block.entity.CombustionGeneratorBlockEntity;
 import com.github.toranaustrene.techmagic.block.entity.CreativePowerBlockEntity;
+import com.github.toranaustrene.techmagic.block.entity.ElectricFurnaceBlockEntity;
 import com.github.toranaustrene.techmagic.block.entity.NaniteGeneratorBlockEntity;
 
 public class TechmagicModBlockEntities {
@@ -16,4 +18,8 @@ public class TechmagicModBlockEntities {
 			"nanite_generator", () -> BlockEntityType.Builder.of(NaniteGeneratorBlockEntity::new, TechmagicModBlocks.NANITE_GENERATOR.get()).build(null));
 	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CreativePowerBlockEntity>> CREATIVE_POWER = REGISTRY.register(
 			"creative_power", () -> BlockEntityType.Builder.of(CreativePowerBlockEntity::new, TechmagicModBlocks.CREATIVE_POWER.get()).build(null));
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CombustionGeneratorBlockEntity>> COMBUSTION_GENERATOR = REGISTRY.register(
+			"combustion_generator", () -> BlockEntityType.Builder.of(CombustionGeneratorBlockEntity::new, TechmagicModBlocks.COMBUSTION_GENERATOR.get()).build(null));
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ElectricFurnaceBlockEntity>> ELECTRIC_FURNACE = REGISTRY.register(
+			"electric_furnace", () -> BlockEntityType.Builder.of(ElectricFurnaceBlockEntity::new, TechmagicModBlocks.ELECTRIC_FURNACE.get()).build(null));
 }

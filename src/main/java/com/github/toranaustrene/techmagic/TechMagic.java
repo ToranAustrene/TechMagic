@@ -71,5 +71,13 @@ public class TechMagic {
                 (be, side) -> side == null ? new InvWrapper(be) : new SidedInvWrapper(be, side));
         event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, TechmagicModBlockEntities.CREATIVE_POWER.get(),
                 (be, side) -> be.getEnergyStorage());
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, TechmagicModBlockEntities.COMBUSTION_GENERATOR.get(),
+                (be, side) -> side == null ? new InvWrapper(be) : new SidedInvWrapper(be, side));
+        event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, TechmagicModBlockEntities.COMBUSTION_GENERATOR.get(),
+                (be, side) -> be.getEnergyStorage());
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, TechmagicModBlockEntities.ELECTRIC_FURNACE.get(),
+                (be, side) -> side == null ? new InvWrapper(be) : new SidedInvWrapper(be, side));
+        event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, TechmagicModBlockEntities.ELECTRIC_FURNACE.get(),
+                (be, side) -> be.getEnergyStorage());
     }
 }
